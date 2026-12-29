@@ -1,8 +1,17 @@
-# DOS_Attack_Detector
-1.Open the python code with vs code or any compiler.
-2.And import scapy libraries to capturing the network traffic packets to analyzing packets by .py file conditions.
-3.enter the capturing scapy commands to run the .py condition files.
-4.Now the file running with real time analyzing of network packets.
-5.When the DOS Attack detected it will be indicate and prevent from the attack by limit the requests.
+# Wi-Fi deauthentication detector
 
-A simple python code with using of scapy libraries for analyzing network traffic and detect and prevent from the dos attack.
+A Python project that uses Scapy to examine 802.11 traffic for repeated deauthentication frames. I built it to explore how a network event can become a lead for a SOC analyst.
+
+## What the detector observes
+
+[Deauth_Attack_Detector.py](Deauth_Attack_Detector.py) examines wireless frames and counts deauthentication activity. A burst of these frames can coincide with clients losing connectivity.
+
+## Interpreting the signal
+
+A high count alone cannot establish intent. A normal client disconnect can also produce a deauthentication frame. An analyst can compare the timing with access point logs, affected devices and reports of connectivity loss.
+
+## Scope and limitations
+
+- The project focuses on Wi-Fi deauthentication, one possible cause of denial of service.
+- It provides a detection signal. It does not establish that an attack was blocked.
+- Use only traffic you have permission to monitor.
